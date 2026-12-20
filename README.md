@@ -80,38 +80,6 @@
 請先跟我確認你想先做哪些功能，再開始實作並教我如何在 Chrome 載入使用。
 ```
 
-<details>
-<summary>想改寫字幕風格（簡中／術語調整／重新翻譯）？點此展開通用 Prompt</summary>
-
-如果你想把字幕改成其他風格（例如轉成簡體中文、把技術術語翻成中文、讓句子更精簡或更完整），可以把 `.zh-TW.srt` 交給你自己的 AI 助理，並附上下面這段不綁定任何工具的 prompt：
-
-```text
-You are editing a Traditional Chinese (.zh-TW) SRT subtitle file for a Stanford CS 329Z lecture video.
-
-Requested change: <describe the style you want, e.g. "convert to Simplified Chinese", "translate technical terms into Chinese", "make each line shorter">
-
-Rules:
-1. Keep the SRT structure exactly: do not add, remove, merge, or split subtitle blocks.
-2. Keep every cue number and every timestamp line (start --> end) exactly as in the input, unchanged.
-3. Only change the subtitle text lines according to the requested change. Keep the meaning faithful to the original; do not summarize or add content.
-4. Keep each subtitle on a single line (no line breaks inside a cue).
-5. Keep proper nouns, product names, and paper/benchmark names (e.g. DSPy, LangGraph, SWE-bench, Terminal-Bench) in their original form unless asked otherwise.
-6. Output the complete SRT file only, with the same number of cues as the input, and nothing else.
-
-Subtitle file:
-<paste the contents of the .zh-TW.srt file here>
-```
-
-改完後建議檢查：輸出的字幕數量、序號與時間軸是否和原檔完全一致。
-
-如果你想從英文原文重新翻譯，可以用 `yt-dlp` 自行下載 YouTube 上公開的英文字幕（本 repo 不提供英文逐字稿）：
-
-```bash
-yt-dlp --skip-download --write-auto-subs --sub-langs en --sub-format srt "https://www.youtube.com/watch?v=<VIDEO_ID>"
-```
-
-</details>
-
 ## ⚠️ 免責聲明、授權與下架通知 / Disclaimer, Licensing & Takedown
 
 **繁體中文**
